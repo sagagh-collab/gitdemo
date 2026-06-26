@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}הרשמת מנוי חדש{% endblock %}
+{% block content %}
+<h2 class="page-title">➕ הרשמת מנוי חדש</h2>
+
+<div class="form-card">
+  <form method="post">
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>שם פרטי *</label>
+        <input type="text" name="first" required placeholder="לדוגמה: יוסי">
+      </div>
+      <div class="form-group">
+        <label>שם משפחה *</label>
+        <input type="text" name="last" required placeholder="לדוגמה: כהן">
+      </div>
+
+      <div class="form-group">
+        <label>תעודת זהות * (9 ספרות)</label>
+        <input type="text" name="id" required maxlength="9" pattern="\d{9}" placeholder="000000000">
+      </div>
+      <div class="form-group">
+        <label>תאריך לידה</label>
+        <input type="text" name="bdate" placeholder="DD/MM/YYYY">
+      </div>
+
+      <div class="form-group">
+        <label>מגדר</label>
+        <select name="gender">
+          <option value="זכר">זכר</option>
+          <option value="נקבה">נקבה</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>מספר טלפון</label>
+        <input type="tel" name="phone" placeholder="05XXXXXXXX">
+      </div>
+
+      <div class="form-group full">
+        <label>אימייל</label>
+        <input type="email" name="email" placeholder="example@email.com">
+      </div>
+
+      <div class="form-group">
+        <label>רחוב</label>
+        <input type="text" name="street" placeholder="שם הרחוב">
+      </div>
+      <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div>
+          <label>מספר בית</label>
+          <input type="number" name="house" min="0" value="0">
+        </div>
+        <div>
+          <label>מספר דירה</label>
+          <input type="number" name="apt" min="0" value="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>סוג מנוי *</label>
+        <select name="membtype" required>
+          <option value="">-- בחר סוג מנוי --</option>
+          {% for mt in membtype %}
+          <option value="{{ mt[F['membtype']] }}">
+            {{ mt[F['membtype']] }} — ₪{{ mt[F['price']] }}/חודש
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>מאמן אחראי</label>
+        <select name="trainer">
+          <option value="">-- בחר מאמן --</option>
+          {% for t in trainers %}
+          <option value="{{ t[F['id']] }}">
+            {{ t[F['first']] }} {{ t[F['last']] }} ({{ t[F['trtype']] }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>חודש תחילת מנוי</label>
+        <select name="startmonth">
+          {% for m in ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'] %}
+          <option value="{{ m }}">{{ m }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>משך מנוי</label>
+        <select name="duration">
+          <option value="חודשי">חודשי</option>
+          <option value="שנתי">שנתי</option>
+          <option value="חודשי ושנתי">חודשי ושנתי</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <div class="checkbox-group">
+          <input type="checkbox" name="vip" id="vip">
+          <label for="vip" style="font-size:15px;cursor:pointer;">⭐ מנוי VIP</label>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:24px;display:flex;gap:12px;">
+      <button type="submit" class="btn btn-success">✅ רשום מנוי</button>
+      <a href="/members" class="btn" style="background:#e2e8f0;color:#4a5568;">ביטול</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

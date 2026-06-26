@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}דף הבית - חדר כושר{% endblock %}
+{% block content %}
+
+<!-- Hero Banner עם תמונת רקע -->
+<div style="
+  background: url('/static/1781367891422_image.png') center/cover no-repeat;
+  border-radius: 16px;
+  padding: 50px 40px;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+">
+  <div style="
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,54,93,0.80) 0%, rgba(42,74,127,0.60) 100%);
+    border-radius: 16px;
+  "></div>
+  <div style="position: relative; z-index: 1; width: 100%; text-align: right;">
+    <h2 style="color:#fff; font-size:32px; font-weight:800; margin-bottom:8px;">
+      🏋️ <span style="color:#ffd700;">כושר כשר</span> - מערכת ניהול חדר כושר
+    </h2>
+    <p style="color:rgba(255,255,255,0.85); font-size:16px; margin-bottom:6px;">
+      חדר כושר בהפרדה מלאה
+    </p>
+    <p style="color:rgba(255,255,255,0.85); font-size:16px; margin-bottom:22px;">
+      מנהל מתאמנים, מאמנים ודוחות במקום אחד
+    </p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end;">
+      <a href="/register" class="btn btn-success">➕ רשום מנוי חדש</a>
+      <a href="/members"  class="btn btn-primary">👥 כל המתאמנים</a>
+      <a href="/reports"  class="btn btn-primary">📊 דוחות</a>
+    </div>
+  </div>
+</div>
+
+<!-- לוגו + באנרים -->
+<div style="display:flex; gap:20px; align-items:flex-start;">
+
+  <!-- לוגו בצד שמאל -->
+  <div style="flex:1; border-radius:16px; overflow:hidden;">
+    <img src="/static/logo.png" alt="לוגו כושר כשר" style="width:100%; display:block; border-radius:16px;">
+  </div>
+
+  <!-- באנרים בצד ימין -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; width:280px; flex-shrink:0;">
+    <div class="card" style="padding:0; text-align:center; background:#fff; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div class="card-label" style="font-size:11px; margin-bottom:4px;">סך מתאמנים</div>
+      <div class="card-value" style="font-size:24px;">{{ stats.total_members }}</div>
+    </div>
+    <div class="card" style="border-top-color:#f6ad55; padding:0; text-align:center; background:#fff; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div class="card-label" style="font-size:11px; margin-bottom:4px;">מנויי VIP ⭐</div>
+      <div class="card-value" style="font-size:24px;">{{ stats.vip_count }}</div>
+    </div>
+    <div class="card green" style="padding:0; text-align:center; background:#fff; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div class="card-label" style="font-size:11px; margin-bottom:4px;">הכנסה חודשית</div>
+      <div class="card-value" style="font-size:20px;">₪{{ stats.monthly_income }}</div>
+    </div>
+    <div class="card red" style="padding:0; text-align:center; background:#fff; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div class="card-label" style="font-size:11px; margin-bottom:4px;">הוצאות חודשיות</div>
+      <div class="card-value" style="font-size:20px;">₪{{ stats.monthly_expense }}</div>
+    </div>
+    <div class="card orange" style="padding:0; text-align:center; background:#fff; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div class="card-label" style="font-size:11px; margin-bottom:4px;">מאמנים</div>
+      <div class="card-value" style="font-size:24px;">{{ stats.trainers_count }}</div>
+    </div>
+    <div class="card purple" style="padding:0; text-align:center; background:#fff; aspect-ratio:1/1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+      <div class="card-label" style="font-size:11px; margin-bottom:4px;">רווח חודשי</div>
+      <div class="card-value" style="font-size:20px; color:{% if stats.profit >= 0 %}#276749{% else %}#c53030{% endif %}">
+        ₪{{ stats.profit }}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

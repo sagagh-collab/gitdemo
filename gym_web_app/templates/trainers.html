@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}מאמנים - חדר כושר{% endblock %}
+{% block content %}
+<h2 class="page-title">💪 מאמנים</h2>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>ת.ז.</th>
+        <th>שם מלא</th>
+        <th>סוג מאמן</th>
+        <th>טלפון</th>
+        <th>אימייל</th>
+        <th>שכר חודשי</th>
+        <th>ותק</th>
+        <th>מתאמנים</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in trainers %}
+      <tr>
+        <td>{{ t[F['id']] }}</td>
+        <td><strong>{{ t[F['first']] }} {{ t[F['last']] }}</strong></td>
+        <td><span class="badge badge-green">{{ t[F['trtype']] }}</span></td>
+        <td>{{ t[F['phone']] }}</td>
+        <td>{{ t[F['email']] }}</td>
+        <td>₪{{ t[F['salary']] }}</td>
+        <td>{{ t.get('ותק במועדון', '-') }}</td>
+        <td><span class="badge badge-blue">{{ t.trainees }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

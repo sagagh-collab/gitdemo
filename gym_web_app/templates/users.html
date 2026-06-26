@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}ניהול משתמשים{% endblock %}
+{% block content %}
+<h2 class="page-title">⚙️ ניהול משתמשים</h2>
+
+<div style="margin-bottom:20px;">
+  <a href="/users/add" class="btn btn-success">➕ הוסף משתמש חדש</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>שם משתמש</th>
+        <th>שם תצוגה</th>
+        <th>תפקיד</th>
+        <th>פעולות</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for username, info in users.items() %}
+      <tr>
+        <td><strong>{{ username }}</strong></td>
+        <td>{{ info.name }}</td>
+        <td>
+          {% if info.role == 'admin' %}
+            <span class="badge badge-vip">👑 מנהל</span>
+          {% else %}
+            <span class="badge badge-blue">👤 משתמש</span>
+          {% endif %}
+        </td>
+        <td>
+          <form method="post" action="/users/{{ username }}/reset" style="display:inline;">
+            <input type="hidden" name="new_pass" value="1234">
+            <button type="submit" class="btn btn-primary btn-sm"
+                    onclick="return confirm('לאפס סיסמה ל-1234?')">🔑 אפס סיסמה</button>
+          </form>
+          {% if username != session.username %}
+          <form method="post" action="/users/{{ username }}/delete" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-sm"
+                    onclick="return confirm('למחוק את {{ info.name }}?')">🗑️ מחק</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

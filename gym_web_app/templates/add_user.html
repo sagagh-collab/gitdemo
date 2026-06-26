@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}הוספת משתמש{% endblock %}
+{% block content %}
+<h2 class="page-title">➕ הוספת משתמש חדש</h2>
+
+<div class="form-card" style="max-width:450px;">
+  <form method="post">
+    <div class="form-group" style="margin-bottom:18px;">
+      <label>שם משתמש (באנגלית) *</label>
+      <input type="text" name="username" required placeholder="לדוגמה: mazkirut" style="direction:ltr;">
+    </div>
+    <div class="form-group" style="margin-bottom:18px;">
+      <label>שם תצוגה *</label>
+      <input type="text" name="name" required placeholder="לדוגמה: מזכירה">
+    </div>
+    <div class="form-group" style="margin-bottom:18px;">
+      <label>סיסמה *</label>
+      <input type="password" name="password" required minlength="4" placeholder="לפחות 4 תווים">
+    </div>
+    <div class="form-group" style="margin-bottom:24px;">
+      <label>תפקיד</label>
+      <select name="role">
+        <option value="user">👤 משתמש רגיל</option>
+        <option value="admin">👑 מנהל (Admin)</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:12px;">
+      <button type="submit" class="btn btn-success">✅ צור משתמש</button>
+      <a href="/users" class="btn" style="background:#e2e8f0;color:#4a5568;">ביטול</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

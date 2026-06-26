@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}מתאמנים - חדר כושר{% endblock %}
+{% block content %}
+<h2 class="page-title">👥 מתאמנים</h2>
+
+<form method="get" class="search-bar">
+  <input type="text" name="q" placeholder="🔍 חיפוש לפי שם / ת.ז." value="{{ search }}">
+  <select name="mt">
+    <option value="">כל סוגי המנויים</option>
+    {% for mt in membtype_names %}
+      <option value="{{ mt }}" {% if mt_filter == mt %}selected{% endif %}>{{ mt }}</option>
+    {% endfor %}
+  </select>
+  <select name="vip">
+    <option value="">כולם</option>
+    <option value="1" {% if vip_filter == '1' %}selected{% endif %}>VIP בלבד ⭐</option>
+  </select>
+  <button type="submit" class="btn btn-primary">חפש</button>
+  <a href="/members" class="btn" style="background:#e2e8f0;color:#4a5568;">נקה</a>
+</form>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>שם מלא</th>
+        <th>ת.ז.</th>
+        <th>טלפון</th>
+        <th>סוג מנוי</th>
+        <th>מאמן</th>
+        <th>VIP</th>
+        <th>שנות חברות</th>
+        <th>פעולות</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in members %}
+      <tr>
+        <td><strong>{{ m[F['first']] }} {{ m[F['last']] }}</strong></td>
+        <td>{{ m[F['id']] }}</td>
+        <td>{{ m[F['phone']] }}</td>
+        <td><span class="badge badge-blue">{{ m[F['membtype']] }}</span></td>
+        <td>{{ m[F['trainer']] }}</td>
+        <td>
+          {% if m[F['vip']] in [1, '1', True, 'True'] %}
+            <span class="badge badge-vip">⭐ VIP</span>
+          {% else %}—{% endif %}
+        </td>
+        <td>{{ m[F['years']] or 0 }}</td>
+        <td>
+          <a href="/member/{{ m[F['id']] }}/edit" class="btn btn-primary btn-sm">✏️ עדכון</a>
+          <form method="post" action="/member/{{ m[F['id']] }}/delete"
+                style="display:inline"
+                onsubmit="return confirm('למחוק את {{ m[F['first']] }} {{ m[F['last']] }}?')">
+            <button type="submit" class="btn btn-danger btn-sm">🗑️</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" style="text-align:center;padding:30px;color:#718096;">לא נמצאו מתאמנים</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p style="margin-top:12px;color:#718096;font-size:13px;">סה"כ: {{ members|length }} מתאמנים</p>
+{% endblock %}

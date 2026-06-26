@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}עדכון מתאמן{% endblock %}
+{% block content %}
+<h2 class="page-title">✏️ עדכון פרטי מתאמן</h2>
+
+<div class="form-card">
+  <div style="background:#ebf8ff;border-radius:8px;padding:14px 18px;margin-bottom:24px;border:1px solid #bee3f8;">
+    <strong>{{ member[F['first']] }} {{ member[F['last']] }}</strong>
+    &nbsp;|&nbsp; ת.ז.: {{ member[F['id']] }}
+    &nbsp;|&nbsp; חבר {{ member[F['years']] or 0 }} שנים
+  </div>
+
+  <form method="post">
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>אימייל</label>
+        <input type="email" name="email" value="{{ member[F['email']] or '' }}">
+      </div>
+      <div class="form-group">
+        <label>מספר טלפון</label>
+        <input type="tel" name="phone" value="{{ member[F['phone']] or '' }}">
+      </div>
+
+      <div class="form-group full">
+        <label>רחוב</label>
+        <input type="text" name="street" value="{{ member[F['street']] or '' }}">
+      </div>
+
+      <div class="form-group">
+        <label>סוג מנוי</label>
+        <select name="membtype">
+          {% for mt in membtype %}
+          <option value="{{ mt[F['membtype']] }}"
+            {% if mt[F['membtype']] == member[F['membtype']] %}selected{% endif %}>
+            {{ mt[F['membtype']] }} — ₪{{ mt[F['price']] }}/חודש
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>מאמן אחראי</label>
+        <select name="trainer">
+          <option value="">-- ללא מאמן --</option>
+          {% for t in trainers %}
+          <option value="{{ t[F['id']] }}"
+            {% if t[F['id']]|string == member[F['trainer']]|string %}selected{% endif %}>
+            {{ t[F['first']] }} {{ t[F['last']] }} ({{ t[F['trtype']] }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <div class="checkbox-group">
+          <input type="checkbox" name="vip" id="vip"
+            {% if member[F['vip']] in [1,'1',True,'True'] %}checked{% endif %}>
+          <label for="vip" style="font-size:15px;cursor:pointer;">⭐ מנוי VIP</label>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:24px;display:flex;gap:12px;">
+      <button type="submit" class="btn btn-success">💾 שמור שינויים</button>
+      <a href="/members" class="btn" style="background:#e2e8f0;color:#4a5568;">ביטול</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

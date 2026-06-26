@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}דוחות - חדר כושר{% endblock %}
+{% block content %}
+<h2 class="page-title">📊 דוחות וסטטיסטיקות</h2>
+
+<!-- סיכום כספי -->
+<div class="cards" style="margin-bottom:30px;">
+  <div class="card green">
+    <div class="card-label">הכנסה חודשית</div>
+    <div class="card-value">₪{{ total_income }}</div>
+  </div>
+  <div class="card red">
+    <div class="card-label">הוצאות חודשיות</div>
+    <div class="card-value">₪{{ total_expense }}</div>
+  </div>
+  <div class="card purple">
+    <div class="card-label">רווח נקי חודשי</div>
+    <div class="card-value" style="color:{% if profit >= 0 %}#276749{% else %}#c53030{% endif %}">
+      ₪{{ profit }}
+    </div>
+  </div>
+</div>
+
+<!-- דוח מנויים -->
+<div class="section-title">🎫 דוח מנויים לפי סוג</div>
+<div class="table-wrap" style="margin-bottom:30px;">
+  <table>
+    <thead>
+      <tr>
+        <th>סוג מנוי</th>
+        <th>מחיר</th>
+        <th>מספר מנויים</th>
+        <th>הכנסה חודשית</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in membtype_report %}
+      <tr>
+        <td><span class="badge badge-blue">{{ r.name }}</span></td>
+        <td>₪{{ r.price }}/חודש</td>
+        <td><strong>{{ r.count }}</strong></td>
+        <td><strong style="color:#276749;">₪{{ r.income }}</strong></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- דוח מאמנים -->
+<div class="section-title">💪 דוח מאמנים</div>
+<div class="table-wrap" style="margin-bottom:30px;">
+  <table>
+    <thead>
+      <tr>
+        <th>שם מאמן</th>
+        <th>סוג מאמן</th>
+        <th>שכר חודשי</th>
+        <th>מספר מתאמנים</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in trainer_report %}
+      <tr>
+        <td><strong>{{ t.name }}</strong></td>
+        <td><span class="badge badge-green">{{ t.type }}</span></td>
+        <td>₪{{ t.salary }}</td>
+        <td>{{ t.trainees }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- דוח הוצאות -->
+<div class="section-title">💸 דוח הוצאות</div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>סוג הוצאה</th>
+        <th>תדירות</th>
+        <th>סכום</th>
+        <th>עלות חודשית</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in expense_report %}
+      <tr>
+        <td>{{ e.type }}</td>
+        <td>{{ e.freq }}</td>
+        <td>₪{{ e.amount }}</td>
+        <td><span style="color:#c53030;font-weight:600;">₪{{ e.monthly }}</span></td>
+      </tr>
+      {% endfor %}
+      <tr style="background:#fff5f5;">
+        <td colspan="3"><strong>סה"כ הוצאות חודשיות</strong></td>
+        <td><strong style="color:#c53030;">₪{{ total_expense }}</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}
